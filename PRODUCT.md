@@ -17,6 +17,6 @@ Warm, plain, first person plural ("we"). Short sentences. Avoid em dashes.
 ## Constraints
 - One page, low maintenance; edits come through Claude.
 - Contact: hello@olynick.com (Squarespace forwarding to Gmail today).
-- Photo credits pending from Brian (ceremony photo of Brian is by Anniochan Photo).
+- Photo credits: couple + Bailey by Sarah Dawn Photo (@sarah.dawnphoto); Kristen ceremony by @megchampphoto; Brian ceremony by Anniochan Photography (@anniochanphotography).
 - Never list Brian's personal cell.
 - Colours shared with Vancouver Officiant: navy #283048, gold #CDA842 used sparingly.

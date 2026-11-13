@@ -27,7 +27,8 @@ const brands = [
         </div>
       </div>
       <figure class="hero-photo">
-        <Image src={couple} alt="Brian and Kristen Olynick crouched in a meadow of tall grass with their dog" widths={[640, 960, 1400]} sizes="(min-width: 960px) 56vw, 100vw" loading="eager" />
+        <Image src={couple} alt="Brian and Kristen Olynick crouched in a meadow of tall grass with their dog Bailey" widths={[640, 960, 1400]} sizes="(min-width: 960px) 56vw, 100vw" loading="eager" />
+        <figcaption>With Bailey. Photo: <a href="https://www.instagram.com/sarah.dawnphoto/" rel="noopener">Sarah Dawn Photo</a></figcaption>
       </figure>
     </div>
   </section>
@@ -63,11 +64,11 @@ const brands = [
       <div class="pair">
         <figure>
           <Image src={kristen} alt="Kristen officiating an outdoor ceremony in a meadow, smiling bride and groom beside her" widths={[480, 760]} sizes="(min-width: 960px) 24vw, 50vw" />
-          <figcaption>Kristen, mid-ceremony.</figcaption>
+          <figcaption>Kristen, mid-ceremony. Photo: <a href="https://www.instagram.com/megchampphoto/" rel="noopener">@megchampphoto</a></figcaption>
         </figure>
         <figure class="offset">
           <Image src={brian} alt="Brian officiating a ceremony under a floral arch as the couple hold hands" widths={[480, 760]} sizes="(min-width: 960px) 24vw, 50vw" />
-          <figcaption>Brian at the arch. Photo: Anniochan Photo.</figcaption>
+          <figcaption>Brian at the arch. Photo: <a href="https://www.instagram.com/anniochanphotography/" rel="noopener">Anniochan Photography</a></figcaption>
         </figure>
       </div>
     </div>
@@ -143,4 +144,5 @@ const brands = [
   .pair .offset { margin-top: 3rem; }
   .pair :global(img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 65%; border-radius: 4px; }
   figcaption { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.5rem; }
+  figcaption a { color: var(--ink-soft); }
 </style>
