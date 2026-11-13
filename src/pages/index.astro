@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import couple from '../assets/couple.jpg';
+import kristen from '../assets/kristen.jpg';
+import brian from '../assets/brian.jpg';
+
+const brands = [
+  { name: 'Vancouver Officiant', area: 'Greater Vancouver, the Fraser Valley and Whistler/Squamish', href: 'https://vancouverofficiant.com', label: 'vancouverofficiant.com' },
+  { name: 'Victoria team', area: 'Victoria and Vancouver Island', href: 'https://victoriaofficiant.com', label: 'victoriaofficiant.com' },
+  { name: 'Okanagan team', area: 'Kelowna and the Okanagan', href: 'https://okanaganofficiant.com', label: 'okanaganofficiant.com' },
+  { name: 'Wild Rose Officiants', area: 'Our partners across Alberta', href: 'https://wildroseofficiants.com', label: 'wildroseofficiants.com' },
+];
+---
+<Base
+  title="Brian & Kristen Olynick | Ceremonies for couples, systems for wedding pros"
+  description="Brian and Kristen Olynick: married 40 years, founders of Vancouver Officiant, and builders of the systems behind it through iWeddingBoss."
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Married 40 years. Helping couples begin theirs.</h1>
+        <p class="lede">Ceremonies for couples. Systems for the pros who serve them.</p>
+        <div class="actions">
+          <a class="button" href="#weddings">Our wedding teams</a>
+          <a class="button button--line" href="#systems">The systems</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <Image src={couple} alt="Brian and Kristen Olynick crouched in a meadow of tall grass with their dog" widths={[640, 960, 1400]} sizes="(min-width: 960px) 56vw, 100vw" loading="eager" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="At a glance">
+    <div class="wrap">
+      <ul>
+        <li><b>40</b><span>years married</span></li>
+        <li><b>5.0★</b><span>from 800+ Google reviews</span></li>
+        <li><b>40+</b><span>officiants across BC</span></li>
+        <li><b>12</b><span>languages, English plus 11 more</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="weddings">
+    <div class="wrap weddings">
+      <div class="col">
+        <hr class="rule" />
+        <h2>Weddings</h2>
+        <p class="lede">We started Vancouver Officiant in 2019 with a simple idea: every ceremony should be written from scratch around the couple. Their story, their voices, their people. Never a template.</p>
+        <p>Today our team of more than 40 officiants performs warm, personal ceremonies across British Columbia, and we handle the legal side so couples can be fully present on the day.</p>
+        <ul class="brands">
+          {brands.map((b) => (
+            <li>
+              <h3>{b.name}</h3>
+              <p class="soft">{b.area}</p>
+              <a href={b.href} rel="noopener">{b.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="pair">
+        <figure>
+          <Image src={kristen} alt="Kristen officiating an outdoor ceremony in a meadow, smiling bride and groom beside her" widths={[480, 760]} sizes="(min-width: 960px) 24vw, 50vw" />
+          <figcaption>Kristen, mid-ceremony.</figcaption>
+        </figure>
+        <figure class="offset">
+          <Image src={brian} alt="Brian officiating a ceremony under a floral arch as the couple hold hands" widths={[480, 760]} sizes="(min-width: 960px) 24vw, 50vw" />
+          <figcaption>Brian at the arch. Photo: Anniochan Photo.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--mist" id="systems">
+    <div class="wrap">
+      <div class="col">
+        <hr class="rule" />
+        <h2>Systems</h2>
+        <p class="lede">Running a busy wedding company taught us that the work is the easy part. Keeping up with everything around it is not.</p>
+        <p>So we built our own systems: a semi-automated back office, an AI receptionist that answers our line day and night, and a content workflow that turns one wedding into a month of posts. Through <a href="https://iweddingboss.com" rel="noopener">iWeddingBoss</a> we package what works for photographers, planners, florists, venues and officiants.</p>
+        <p>The ideas aren't only for weddings. Any small service business can use the same approach: tools like Blotato for scheduling and systeme.io for pages, and automation that does the repetitive work.</p>
+        <div class="actions">
+          <a class="button" href="https://iweddingboss.com" rel="noopener">Visit iWeddingBoss</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="story">
+    <div class="wrap">
+      <div class="col">
+        <hr class="rule" />
+        <h2>Our story</h2>
+        <p class="lede">We've been married for 40 years, and we've spent most of them building things together.</p>
+        <p>In 2003 we established East Gate Ministries, a non-profit that began as a local church. Today it also facilitates the officiant licensing bodies in British Columbia and Alberta, the legal backbone for the officiants on our teams.</p>
+        <p>That work led to Vancouver Officiant, to our partnership with Wild Rose Officiants in Alberta, and to iWeddingBoss. Different names, one thread: helping people mark the moments that matter, and making the work behind them a little easier.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--navy" id="contact">
+    <div class="wrap">
+      <div class="col">
+        <h2>Say hello</h2>
+        <p>Planning a wedding? The fastest route is through <a href="https://vancouverofficiant.com/contact" rel="noopener">Vancouver Officiant</a>. For anything else, partnerships, systems or just a hello, write to us.</p>
+        <div class="actions">
+          <a class="button" href="mailto:hello@olynick.com">hello@olynick.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem); }
+  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+  .hero-text h1 { margin-bottom: 0.5em; max-width: 15ch; }
+  .hero-photo { margin: 0; }
+  .hero-photo :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+  @media (min-width: 960px) {
+    .hero-grid { grid-template-columns: 0.85fr 1.15fr; gap: 4rem; }
+  }
+
+  .facts { border-block: 1px solid #e4e6ea; }
+  .facts ul { list-style: none; margin: 0; padding: 1.8rem 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem 2rem; }
+  @media (min-width: 760px) { .facts ul { grid-template-columns: repeat(4, 1fr); } }
+  .facts b { display: block; font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.8rem); line-height: 1; color: var(--navy); }
+  .facts b::after { content: ''; display: block; width: 1.6rem; height: 2px; background: var(--gold); margin: 0.6rem 0 0.5rem; }
+  .facts span { color: var(--ink-soft); font-size: 0.95rem; }
+
+  .weddings { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .weddings { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; } }
+
+  .brands { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .brands li { padding-block: 1.2rem; border-top: 1px solid #e0e3e8; }
+  .brands li:last-child { border-bottom: 1px solid #e0e3e8; }
+  .brands p { margin: 0 0 0.35rem; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pair figure { margin: 0; }
+  .pair .offset { margin-top: 3rem; }
+  .pair :global(img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 65%; border-radius: 4px; }
+  figcaption { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.5rem; }
+</style>

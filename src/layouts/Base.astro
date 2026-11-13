@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const nav = [
+  { href: '/#weddings', label: 'Weddings' },
+  { href: '/#systems', label: 'Systems' },
+  { href: '/#story', label: 'Our story' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'Person', name: 'Brian Olynick', jobTitle: 'Co-founder, Vancouver Officiant', sameAs: ['https://www.linkedin.com/in/brianolynick/'] },
+        { '@type': 'Person', name: 'Kristen Olynick', jobTitle: 'Co-founder, Vancouver Officiant' },
+        { '@type': 'WebSite', name: 'Brian & Kristen Olynick', url: 'https://olynick.com' },
+      ],
+    })} />
+  </head>
+  <body>
+    <a class="visually-hidden skip" href="#main">Skip to content</a>
+    <header class="head">
+      <div class="wrap head-row">
+        <a class="name" href="/">Olynick</a>
+        <nav aria-label="Main">
+          <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <p class="foot-name">Brian & Kristen Olynick</p>
+        <p class="small">Fraser Valley, British Columbia · <a href="mailto:hello@olynick.com">hello@olynick.com</a></p>
+      </div>
+      <div class="wrap"><p class="small copy">© {new Date().getFullYear()} Brian & Kristen Olynick</p></div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip:focus { position: fixed; top: 1rem; left: 1rem; width: auto; height: auto; clip: auto; padding: 0.6rem 1rem; background: var(--gold); color: var(--navy-deep); z-index: 10; border-radius: 6px; }
+  .head { background: var(--paper); border-bottom: 1px solid #e4e6ea; }
+  .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 2rem; padding-block: 1.1rem; }
+  .name { font-family: var(--display); font-size: 1.6rem; font-weight: 600; letter-spacing: 0.02em; color: var(--navy); text-decoration: none; }
+  .name::after { content: ''; display: inline-block; width: 0.42rem; height: 0.42rem; margin-left: 0.18rem; border-radius: 50%; background: var(--gold); vertical-align: 0.05em; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; }
+  nav a { color: var(--ink); text-decoration: none; font-size: 0.98rem; padding-block: 0.3rem; border-bottom: 1.5px solid transparent; }
+  nav a:hover { border-bottom-color: var(--gold); }
+  .foot { background: var(--navy-deep); color: var(--on-navy-soft); padding-block: 3rem 1.5rem; }
+  .foot a { color: #fff; }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; }
+  .foot-name { font-family: var(--display); font-size: 1.5rem; color: #fff; margin: 0; }
+  .copy { margin: 1.8rem 0 0; }
+</style>
