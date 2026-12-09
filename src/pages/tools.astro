@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+
+const blotato = 'https://blotato.com/?ref=brian94';
+
+const channels = [
+  'Instagram', 'Facebook', 'TikTok', 'YouTube', 'Pinterest',
+  'LinkedIn', 'X', 'Threads', 'Google Business Profile',
+];
+
+const steps = [
+  {
+    title: 'One wedding becomes a month of posts',
+    body: 'After each wedding we turn the photographer\'s gallery into reels, carousels, pins and a blog feature, every one credited to the couple\'s vendors.',
+  },
+  {
+    title: 'Blotato schedules everything at once',
+    body: 'Each piece goes to every channel from one place, staggered across the week. No logging in to nine different apps.',
+  },
+  {
+    title: 'Google gets fresh posts too',
+    body: 'Blotato now publishes to Google Business Profile, the first thing local customers see. Our profile gets two new posts a week with no extra work.',
+  },
+  {
+    title: 'We stay hands-on',
+    body: 'This isn\'t set it and forget it. Good systems carry the load, and we check in every day, whether we\'re home in the Fraser Valley or parked in an RV.',
+  },
+];
+---
+<Base
+  title="The tools we run our business on | Brian & Kristen Olynick"
+  description="How Brian and Kristen Olynick run Vancouver Officiant's marketing from home or the road: Blotato for scheduling to every channel, including Google Business Profile."
+>
+  <section class="hero band">
+    <div class="wrap">
+      <div class="col">
+        <hr class="rule" />
+        <h1>The tools we run our business on</h1>
+        <p class="lede">Vancouver Officiant posts to nine channels every week. Two of us manage it, often from the road. Here's how.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="At a glance">
+    <div class="wrap">
+      <ul>
+        <li><b>9</b><span>channels from one scheduler</span></li>
+        <li><b>2</b><span>Google posts a week, automatically</span></li>
+        <li><b>800+</b><span>Google reviews behind the profile</span></li>
+        <li><b>1</b><span>wedding becomes a month of content</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--mist" id="blotato">
+    <div class="wrap two">
+      <div class="col">
+        <hr class="rule" />
+        <h2>Blotato: one place for every channel</h2>
+        <p class="lede">Blotato is the scheduler behind almost everything you see from Vancouver Officiant online.</p>
+        <p>We plan a week of content, attach the photos and videos once, and Blotato publishes each post to the right channels at the right time. It handles reels, carousels, Pinterest pins and YouTube Shorts, and it keeps a calendar so we can see the whole month at a glance.</p>
+        <p>The newest piece is the one we're most excited about: posting straight to our Google Business Profile. For a local business, Google is often the first impression. Most owners never post there because it means another login. Now ours stays fresh on its own.</p>
+        <div class="actions">
+          <a class="button" href={blotato} rel="sponsored noopener">Try Blotato</a>
+        </div>
+        <p class="small soft disclose">Affiliate link: if you sign up through it, we may earn a commission at no extra cost to you. We only recommend what we use every day.</p>
+      </div>
+      <div class="channels">
+        <h3>Where one post goes</h3>
+        <ul>
+          {channels.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="col">
+        <hr class="rule" />
+        <h2>How it works for us</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--mist" id="any-business">
+    <div class="wrap">
+      <div class="col">
+        <hr class="rule" />
+        <h2>Not just for weddings</h2>
+        <p class="lede">The same approach works for any local service business.</p>
+        <p>Contractors, salons, clinics, real estate, restaurants: if customers find you on Google and social media, a single scheduler and a simple weekly routine will keep you visible without eating your evenings. We also use <a href="https://systeme.io" rel="noopener">systeme.io</a> for landing pages and online courses.</p>
+        <p>Curious how we set it up? Write to us and we're happy to share what's worked.</p>
+        <div class="actions">
+          <a class="button" href={blotato} rel="sponsored noopener">Try Blotato</a>
+          <a class="button button--line" href="mailto:hello@olynick.com">hello@olynick.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); }
+  .hero h1 { max-width: 16ch; margin-bottom: 0.5em; }
+
+  .facts { border-block: 1px solid #e4e6ea; }
+  .facts ul { list-style: none; margin: 0; padding: 1.8rem 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem 2rem; }
+  @media (min-width: 760px) { .facts ul { grid-template-columns: repeat(4, 1fr); } }
+  .facts b { display: block; font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.8rem); line-height: 1; color: var(--navy); }
+  .facts b::after { content: ''; display: block; width: 1.6rem; height: 2px; background: var(--gold); margin: 0.6rem 0 0.5rem; }
+  .facts span { color: var(--ink-soft); font-size: 0.95rem; }
+
+  .two { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .two { grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: start; } }
+
+  .channels ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .channels li { padding-block: 0.7rem; border-top: 1px solid #d9dde3; }
+  .channels li:last-child { border-bottom: 1px solid #d9dde3; font-weight: 600; color: var(--navy); }
+  .channels li:last-child::after { content: 'New'; margin-left: 0.6rem; font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--gold); color: var(--navy-deep); vertical-align: 0.1em; }
+
+  .disclose { margin-top: 1rem; max-width: 52ch; }
+
+  .steps { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; gap: 2rem; }
+  @media (min-width: 760px) { .steps { grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; } }
+  .steps li { counter-increment: step; max-width: 52ch; }
+  .steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--display); font-size: 1.1rem; color: var(--gold); margin-bottom: 0.4rem; }
+</style>
