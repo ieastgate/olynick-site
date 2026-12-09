@@ -70,6 +70,10 @@ const steps = [
         <ul>
           {channels.map((c) => <li>{c}</li>)}
         </ul>
+        <figure class="shot">
+          <img src="/images/vo-google-profile.jpg" width="900" height="1777" loading="lazy" alt="Vancouver Officiant's Google Business Profile on a phone: 5.0 stars from 805 reviews, a fresh ceremony photo, and a Social media updates section with the latest posts" />
+          <figcaption>Our Google profile, with fresh photos and the latest posts showing under "Social media updates."</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -128,6 +132,10 @@ const steps = [
   .channels li:last-child::after { content: 'New'; margin-left: 0.6rem; font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--gold); color: var(--navy-deep); vertical-align: 0.1em; }
 
   .disclose { margin-top: 1rem; max-width: 52ch; }
+
+  .shot { margin: 2rem 0 0; max-width: 22rem; }
+  .shot img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 1px 2px rgba(29,35,54,.08), 0 12px 32px rgba(29,35,54,.14); }
+  .shot figcaption { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.7rem; }
 
   .steps { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; gap: 2rem; }
   @media (min-width: 760px) { .steps { grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; } }
