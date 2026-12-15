@@ -31,9 +31,10 @@ const nav = [
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'Person', name: 'Brian Olynick', jobTitle: 'Co-founder, Vancouver Officiant', sameAs: ['https://www.linkedin.com/in/brianolynick/'] },
-        { '@type': 'Person', name: 'Kristen Olynick', jobTitle: 'Co-founder, Vancouver Officiant' },
-        { '@type': 'WebSite', name: 'Brian & Kristen Olynick', url: 'https://olynick.com' },
+        { '@type': 'Person', '@id': 'https://olynick.com/#brian', name: 'Brian Olynick', givenName: 'Brian', familyName: 'Olynick', jobTitle: 'Co-owner, Vancouver Officiant', url: 'https://olynick.com', spouse: { '@id': 'https://olynick.com/#kristen' }, worksFor: { '@id': 'https://vancouverofficiant.com/#org' }, homeLocation: { '@type': 'Place', name: 'Chilliwack, BC, Canada' }, sameAs: ['https://www.linkedin.com/in/brianolynick/'] },
+        { '@type': 'Person', '@id': 'https://olynick.com/#kristen', name: 'Kristen Olynick', givenName: 'Kristen', familyName: 'Olynick', jobTitle: 'Co-owner, Vancouver Officiant', url: 'https://olynick.com', spouse: { '@id': 'https://olynick.com/#brian' }, worksFor: { '@id': 'https://vancouverofficiant.com/#org' }, homeLocation: { '@type': 'Place', name: 'Chilliwack, BC, Canada' } },
+        { '@type': 'Organization', '@id': 'https://vancouverofficiant.com/#org', name: 'Vancouver Officiant', url: 'https://vancouverofficiant.com', foundingDate: '2012' },
+        { '@type': 'WebSite', name: 'Brian & Kristen Olynick', alternateName: 'Olynick', url: 'https://olynick.com', about: [{ '@id': 'https://olynick.com/#brian' }, { '@id': 'https://olynick.com/#kristen' }] },
       ],
     })} />
   </head>
