@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+
+const videos = [
+  { icon: '📖', title: 'What is OlyLife?', lib: '689036', id: '92cd1af2-17d4-4638-9179-7a2385b8351b' },
+  { icon: '⚡', title: 'The History of PEMF', lib: '700474', id: 'bf1fba1c-eefa-4d3d-916d-966fb1f4732a' },
+  { icon: '🔬', title: 'What is PEMF?', lib: '700474', id: '35e3c1b5-598b-4bcb-ba0b-8cbde3387714' },
+  { icon: '🛡', title: 'Safety, Technology & Reliability', lib: '700474', id: '12c8b887-c5f3-437f-b377-4fcbe3f3677c' },
+  { icon: '🩸', title: 'Blood Analysis Before and After a P90 Session', lib: '700474', id: '05db8321-9973-4ae5-a4ee-9981d022d539' },
+];
+---
+<Base
+  title="PEMF and OlyLife | Brian & Kristen Olynick"
+  description="Brian and Kristen Olynick share five short videos on OlyLife and PEMF (pulsed electromagnetic field) technology: what it is, its history, and how it's built."
+>
+  <section class="hero band">
+    <div class="wrap">
+      <div class="col">
+        <hr class="rule" />
+        <h1>PEMF and OlyLife</h1>
+        <p class="lede">We use an OlyLife PEMF device at home and on the road, and the science behind it caught our interest. These five short videos are where we started.</p>
+        <p>PEMF stands for pulsed electromagnetic field. The videos walk through what OlyLife is, where PEMF came from, how the technology works, and how the devices are built for safety and reliability. Watch them in order, or jump to whichever one you're curious about.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--mist" id="videos">
+    <div class="wrap">
+      <ol class="videos">
+        {videos.map((v, i) => (
+          <li>
+            <h2><span class="num">{String(i + 1).padStart(2, '0')}</span> <span aria-hidden="true">{v.icon}</span> {v.title}</h2>
+            <div class="frame">
+              <iframe
+                src={`https://player.mediadelivery.net/embed/${v.lib}/${v.id}?autoplay=false&preload=false`}
+                title={v.title}
+                loading="lazy"
+                allow="accelerometer; gyroscope; encrypted-media; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <a class="small" href={`https://player.mediadelivery.net/play/${v.lib}/${v.id}`} rel="noopener">Open this video in a new page</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="talk">
+    <div class="wrap">
+      <div class="col">
+        <hr class="rule" />
+        <h2>Want to talk it through?</h2>
+        <p>We're happy to share what we've learned and how we use it. Write to us anytime.</p>
+        <div class="actions">
+          <a class="button" href="mailto:hello@olynick.com">hello@olynick.com</a>
+        </div>
+        <p class="small soft disclose">We're sharing our own experience and these educational videos, not medical advice. PEMF isn't a replacement for care from a health professional. If you have a health condition, a pacemaker or other implant, or are pregnant, talk with your doctor first.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); }
+  .hero h1 { max-width: 16ch; margin-bottom: 0.5em; }
+
+  .videos { list-style: none; margin: 0; padding: 0; display: grid; gap: 3rem; max-width: 52rem; }
+  .videos h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); margin-bottom: 0.8rem; }
+  .num { font-size: 0.65em; color: var(--gold); margin-right: 0.3rem; vertical-align: 0.1em; }
+  .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--navy-deep, #1d2336); box-shadow: 0 1px 2px rgba(29,35,54,.08), 0 12px 32px rgba(29,35,54,.14); }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .videos a.small { display: inline-block; margin-top: 0.7rem; color: var(--ink-soft); }
+
+  .disclose { margin-top: 1.5rem; max-width: 56ch; }
+</style>
